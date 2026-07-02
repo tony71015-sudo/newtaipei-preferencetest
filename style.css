@@ -1,0 +1,137 @@
+body {
+  font-family: "Microsoft JhengHei", Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #222;
+}
+header {
+  padding: 24px 32px;
+  background: #0d6efd;
+  color: white;
+}
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; }
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  align-items: flex-start;
+}
+.panel {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+.left { flex: 2; }
+.right {
+  flex: 1;
+  position: sticky;
+  top: 16px;
+}
+.home-box {
+  padding: 12px;
+  background: #eef4ff;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+}
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 8px 0;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+button {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover { background: #0b5ed7; }
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.status {
+  margin-top: 8px;
+  font-weight: bold;
+  color: #0d6efd;
+}
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+th, td {
+  border-bottom: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+th { background: #e9ecef; }
+tr:hover { background: #f8f9fa; }
+ol { padding-left: 22px; }
+ol li {
+  background: #eef4ff;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+}
+.preference-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.distance {
+  font-weight: bold;
+  color: #0d6efd;
+}
+.bad {
+  color: #dc3545;
+  font-weight: bold;
+}
+.ok {
+  color: #198754;
+  font-weight: bold;
+}
+.note {
+  color: #6c757d;
+}
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    padding: 12px;
+  }
+  .right {
+    position: static;
+    width: auto;
+  }
+  .row { flex-direction: column; }
+}
+@media print {
+  header, .left, .toolbar { display: none; }
+  body { background: white; }
+  .container {
+    display: block;
+    padding: 0;
+  }
+  .panel { box-shadow: none; }
+}

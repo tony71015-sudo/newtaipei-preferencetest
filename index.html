@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115新北市國中志願排序系統 V4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>🎓 115新北市國中志願排序系統 V4</h1>
+  <p>固定學校座標版：只定位住家，避免學校定位失敗或跑到國外。</p>
+</header>
+
+<main class="container">
+  <section class="panel left">
+    <h2>可選學校</h2>
+
+    <div class="home-box">
+      <label for="homeAddress">住家地址</label>
+      <div class="row">
+        <input id="homeAddress" type="text" placeholder="例如：桃園市桃園區泰昌三街" />
+        <button onclick="calculateAllDistances()">計算開車距離</button>
+      </div>
+      <small>學校座標已內建；距離由 OSRM 開車路線估算，不含即時路況。若路線服務失敗，會用估算距離補上。</small>
+      <div id="statusText" class="status">尚未計算</div>
+    </div>
+
+    <input id="searchInput" type="text" placeholder="搜尋學校或行政區" />
+
+    <div class="toolbar">
+      <button onclick="sortByDistance()">依距離排序</button>
+      <button onclick="renderSchools()">回原排序</button>
+      <button onclick="clearDistanceCache()">清除距離重算</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>行政區</th>
+            <th>學校</th>
+            <th>開車距離</th>
+            <th>狀態</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="school-list"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel right">
+    <h2>我的志願序</h2>
+    <div class="toolbar">
+      <button onclick="clearPreferences()">清除志願</button>
+      <button onclick="exportCSV()">匯出CSV</button>
+      <button onclick="window.print()">列印</button>
+    </div>
+    <ol id="preference-list"></ol>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
